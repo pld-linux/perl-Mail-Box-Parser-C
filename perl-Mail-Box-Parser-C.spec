@@ -7,17 +7,17 @@
 Summary:	Mail::Box::Parser::C - reading messages from file using C (XS)
 Summary(pl.UTF-8):	Mail::Box::Parser::C - czytanie wiadomości z pliku z użyciem C (XS)
 Name:		perl-Mail-Box-Parser-C
-Version:	3.006
-Release:	21
+Version:	3.012
+Release:	1
 License:	GPL v1+ or Artistic
 Group:		Development/Languages/Perl
-Source0:	http://www.cpan.org/modules/by-module/%{pdir}/%{pdir}-%{pnam}-%{version}.tar.gz
-# Source0-md5:	3dfb3e2729597ae33114250cbce1b884
-URL:		http://search.cpan.org/dist/Mail-Box-Parser-C/
+Source0:	https://www.cpan.org/modules/by-authors/id/M/MA/MARKOV/%{pdir}-%{pnam}-%{version}.tar.gz
+# Source0-md5:	01383fd95b091d0b9697fb7bcd85bd9a
+URL:		https://metacpan.org/dist/Mail-Box-Parser-C
 BuildRequires:	perl-devel >= 1:5.8.0
 BuildRequires:	rpm-perlprov >= 4.1-13
 %if %{with tests}
-BuildRequires:	perl-Mail-Box >= 2.032
+BuildRequires:	perl-Mail-Message
 %endif
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -50,11 +50,12 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc README
+%doc ChangeLog README.md
 %dir %{perl_vendorarch}/Mail
 %dir %{perl_vendorarch}/Mail/Box
 %dir %{perl_vendorarch}/Mail/Box/Parser
 %{perl_vendorarch}/Mail/Box/Parser/*.pm
+%{perl_vendorarch}/Mail/Box/Parser/*.pod
 %dir %{perl_vendorarch}/auto/Mail
 %dir %{perl_vendorarch}/auto/Mail/Box
 %dir %{perl_vendorarch}/auto/Mail/Box/Parser
